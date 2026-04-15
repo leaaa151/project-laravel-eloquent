@@ -1,0 +1,124 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Inter', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: var(--font-sans);
+        background-color: #02040f;
+        color: #e9f1ff;
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    ::selection {
+        background: rgba(56, 189, 248, 0.35);
+        color: #ffffff;
+    }
+}
+
+@layer utilities {
+    .glass-card {
+        @apply rounded-[2rem] border border-white/10 bg-white/5 p-6 shadow-[0_40px_120px_-70px_rgba(56,189,248,0.3)] backdrop-blur-3xl text-slate-100;
+    }
+
+    .glass-btn {
+        @apply inline-flex items-center justify-center rounded-full border border-white/10 bg-white/5 px-6 py-3 text-sm font-semibold text-slate-100 backdrop-blur-3xl transition duration-300 ease-out shadow-[0_0_24px_rgba(59,130,246,0.08)];
+    }
+
+    .neon-btn {
+        @apply inline-flex items-center justify-center rounded-full bg-cyan-400/15 px-7 py-3 text-sm font-semibold text-cyan-100 shadow-[0_0_30px_rgba(56,189,248,0.25)] transition duration-300 ease-out hover:bg-cyan-400/25;
+    }
+
+    .glass-stat {
+        @apply rounded-[1.5rem] border border-white/10 bg-white/5 p-4 text-left shadow-[0_30px_80px_-70px_rgba(168,85,247,0.35)] backdrop-blur-3xl;
+    }
+
+    .glass-badge {
+        @apply inline-flex rounded-full border border-white/10 bg-white/8 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-300;
+    }
+
+    .starfield {
+        background-image: radial-gradient(#ffffff15 1px, transparent 1px), radial-gradient(#ffffff12 1px, transparent 1px);
+        background-size: 80px 80px, 140px 140px;
+        opacity: 0.35;
+        animation: starsMove 80s linear infinite;
+    }
+
+    .starfield-sm {
+        background-image: radial-gradient(#ffffff20 1px, transparent 1px);
+        background-size: 30px 30px;
+        opacity: 0.18;
+        animation: starsMove 120s linear reverse infinite;
+    }
+
+    .starfield-lg {
+        background-image: radial-gradient(#ffffff08 2px, transparent 2px);
+        background-size: 200px 200px;
+        opacity: 0.12;
+        animation: starsMove 160s linear infinite;
+    }
+
+    .hero-orbit {
+        @apply absolute inset-0 rounded-[2rem] bg-[radial-gradient(circle_at_30%_30%,rgba(56,189,248,0.2),transparent_24%),radial-gradient(circle_at_70%_25%,rgba(168,85,247,0.18),transparent_18%),radial-gradient(circle_at_50%_80%,rgba(14,165,233,0.12),transparent_20%)];
+    }
+
+    .smooth-fade {
+        opacity: 0;
+        transform: translateY(28px);
+        transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .smooth-fade.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .glass-glow {
+        @apply absolute inset-x-0 top-0 h-full rounded-[2rem] border border-white/10 bg-white/5 shadow-[0_0_160px_rgba(59,130,246,0.14)] backdrop-blur-3xl;
+    }
+
+    .cursor-trail {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 24px;
+        height: 24px;
+        border-radius: 9999px;
+        pointer-events: none;
+        transform: translate(-50%, -50%);
+        background: radial-gradient(circle, rgba(56,189,248,0.95) 0%, rgba(56,189,248,0.1) 45%, transparent 75%);
+        box-shadow: 0 0 30px rgba(56,189,248,0.4), 0 0 80px rgba(125,211,252,0.12);
+        transition: transform 0.15s ease, opacity 0.15s ease;
+        opacity: 0.8;
+        z-index: 1000;
+    }
+}
+
+@keyframes starsMove {
+    from {
+        background-position: 0 0, 0 0;
+    }
+    to {
+        background-position: 1200px 800px, -1200px -900px;
+    }
+}
+
+@keyframes floatUp {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+}
